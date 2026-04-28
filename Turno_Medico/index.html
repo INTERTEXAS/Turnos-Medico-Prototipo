@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Turno Justo — Miguel Lagunes</title>
+    
+    <!-- Fonts: High-End Clinical Aesthetic -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Syne:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    
+    <!-- Modular Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Pantalla de Inicio -->
+    <section id="pantalla-inicio" class="pantalla-inicio">
+        <div class="pantalla-inicio__decoracion-orb"></div>
+        <div class="pantalla-inicio__subtitulo">Diseño Estructurado de Algoritmos · UNID</div>
+        <h1 class="pantalla-inicio__titulo">Sistema de Turno</h1>
+        <p class="pantalla-inicio__descripcion">Justo para Consulta Médica</p>
+        <button class="btn-inicio" onclick="iniciarDia()">▶ &nbsp;Iniciar jornada</button>
+    </section>
+
+    <!-- Reporte de Cierre -->
+    <section id="pantalla-cierre" class="pantalla-cierre">
+        <h1 class="pantalla-cierre__titulo">Día cerrado</h1>
+        <div id="reporte-final" class="reporte-final">
+            <!-- Contenido dinámico del reporte -->
+        </div>
+        <button class="btn-nuevo-dia" onclick="nuevoDia()">↻ &nbsp;Iniciar nuevo día</button>
+    </section>
+
+    <!-- Interfaz Principal -->
+    <div id="aplicacion-principal" class="aplicacion-principal">
+        <header class="cabecera-principal">
+            <div class="cabecera-principal__titulo">Sistema de Turno Justo para Consulta Médica</div>
+            <button class="btn-cerrar-dia" onclick="cerrarDia()">✕ &nbsp;Cerrar día</button>
+        </header>
+
+        <main class="contenido-principal">
+            <!-- Sidebar: Controles y Registro -->
+            <aside class="panel-lateral">
+                <article class="panel-seccion">
+                    <h3 class="panel-seccion__etiqueta">Registrar paciente</h3>
+                    <input id="entrada-nombre" class="entrada-texto" type="text" placeholder="Nombre del paciente" autocomplete="off">
+                    <div class="grupo-categorias">
+                        <button class="btn-categoria btn-categoria--urgencia" data-c="urgencia" onclick="selC(this)">▲ Urgencia</button>
+                        <button class="btn-categoria btn-categoria--especial" data-c="adulto_mayor" onclick="selC(this)">♦ Adulto mayor</button>
+                        <button class="btn-categoria btn-categoria--especial" data-c="embarazo" onclick="selC(this)">♦ Embarazo</button>
+                        <button class="btn-categoria btn-categoria--especial" data-c="discapacidad" onclick="selC(this)">♦ Discapacidad</button>
+                        <button class="btn-categoria btn-categoria--general btn-categoria--full" data-c="general" onclick="selC(this)">· Consulta general</button>
+                    </div>
+                    <button class="btn-registrar" onclick="registrar()">+ &nbsp;Registrar en cola</button>
+                </article>
+
+                <article class="panel-seccion">
+                    <h3 class="panel-seccion__etiqueta">Acciones</h3>
+                    <button class="btn-accion" onclick="atender()">
+                        <span>✓ &nbsp;Atender siguiente</span>
+                        <span>→</span>
+                    </button>
+                    <button class="btn-accion" onclick="aplicarAging()">
+                        <span>⏱ &nbsp;Simular +30 min (Aging)</span>
+                        <span>⏱</span>
+                    </button>
+                </article>
+
+                <article class="panel-seccion" style="border-bottom:none">
+                    <h3 class="panel-seccion__etiqueta">Estado del día</h3>
+                    <div class="estado-dia">
+                        <div class="estado-dia__item">
+                            <div id="contador-espera" class="estado-dia__numero">0</div>
+                            <div class="estado-dia__etiqueta">En espera</div>
+                        </div>
+                        <div class="estado-dia__item">
+                            <div id="contador-atendidos" class="estado-dia__numero">0</div>
+                            <div class="estado-dia__etiqueta">Atendidos</div>
+                        </div>
+                        <div class="estado-dia__item">
+                            <div id="contador-agings" class="estado-dia__numero">0</div>
+                            <div class="estado-dia__etiqueta">Agings</div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Registro de eventos -->
+                <div id="registro-log" class="registro-log"></div>
+            </aside>
+
+            <!-- Cola de pacientes -->
+            <section class="vista-cola">
+                <div class="vista-cola__cabecera">
+                    <h2 class="vista-cola__titulo">Cola de pacientes</h2>
+                </div>
+                <div id="contenedor-cola" class="cola-pacientes">
+                    <div id="cola-vacia" class="cola-pacientes__vacia">
+                        <p>Cola vacía.<br>Registra el primer paciente para comenzar.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Motor Lógico -->
+    <script src="js/app.js" defer></script>
+</body>
+</html>
